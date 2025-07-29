@@ -1,0 +1,3 @@
+"""
+Keywords tests package initialization.
+"""

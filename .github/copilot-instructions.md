@@ -12,6 +12,7 @@ This project is a **Resume Tailoring & LaTeX Generation App** that:
 
 - Use Python 3.8+ syntax and features
 - Avoid using any other Package Manager except `UV`
+- run scripts usin `uv run` command instead of `python`
 - Include types for everything
 - Format code according to PEP 8 standards
 - Prefer explicit over implicit code

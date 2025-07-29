@@ -1,3 +1,6 @@
 /output
 /.venv
-src/keywords/__pycache__/
+src/keywords/__pycache__/**
+/tests/__pycache__/
+/src/resume_llm**
+src/keywords/__pycache__/__init__.cpython-312.pyc
