@@ -29,7 +29,6 @@ A Python-only, local, headless tool. Reads resume and job description files from
 ```
 
 ---
-## Directory Structure
 
 ## Directory Structure
 
@@ -52,39 +51,32 @@ repo-root/
 │   └── resume_template.tex.j2
 ├── src/
 │   ├── core/
-│   │   ├── architecture.md
-│   │   ├── main.py
-│   │   ├── config.py
-│   │   └── exceptions.py
+│   │   ├── architecture.md          # Core subsystem design docs
+│   │   ├── main.py                  # Application entry point
+│   │   ├── config.py                # Configuration management
+│   │   └── exceptions.py            # Custom exception classes
 │   ├── parsing/
-│   │   ├── architecture.md
-│   │   ├── parser.py
-│   │   ├── pdf_parser.py
-│   │   ├── text_processor.py
-│   │   └── section_identifier.py
+│   │   ├── architecture.md          # PDF parsing subsystem design
+│   │   ├── pdf_parser.py            # PDF text extraction + basic processing
+│   │   └── section_parser.py        # Resume section identification (optional)
 │   ├── keywords/
-│   │   ├── architecture.md
-│   │   ├── keyword_extractor.py
-│   │   ├── bert_extractor.py
-│   │   └── keyword_matcher.py
+│   │   ├── architecture.md          # Keyword extraction subsystem design
+│   │   ├── extractor.py             # KeyBERT implementation
+│   │   └── matcher.py               # Keyword matching logic (optional)
 │   ├── llm/
-│   │   ├── architecture.md
-│   │   ├── llm_tailor.py
-│   │   ├── prompt_builder.py
-│   │   ├── response_parser.py
-│   │   └── client.py
+│   │   ├── architecture.md          # LLM integration subsystem design
+│   │   ├── client.py                # OpenAI client + prompt building
+│   │   └── tailor.py                # Resume tailoring orchestrator (optional)
 │   ├── generation/
-│   │   ├── architecture.md
-│   │   ├── latex_generator.py
-│   │   ├── template_renderer.py
-│   │   ├── pdf_compiler.py
-│   │   └── output_manager.py
+│   │   ├── architecture.md          # Output generation subsystem design
+│   │   ├── latex_generator.py       # Jinja2 template rendering
+│   │   ├── pdf_compiler.py          # LaTeX to PDF compilation
+│   │   └── output_manager.py        # File output coordination (optional)
 │   └── utils/
-│       ├── architecture.md
-│       ├── utils.py
-│       ├── file_utils.py
-│       ├── json_utils.py
-│       └── validation.py
+│       ├── architecture.md          # Shared utilities subsystem design
+│       ├── file_utils.py            # File I/O operations
+│       ├── json_utils.py            # JSON handling utilities (optional)
+│       └── validation.py            # Input validation (optional)
 ├── requirements.txt
 └── README.md
 ```
