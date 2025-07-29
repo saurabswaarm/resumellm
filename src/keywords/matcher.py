@@ -6,38 +6,16 @@ from typing import List, Dict, Any, Tuple, Optional, Set
 import os
 import json
 from datetime import datetime
-from pydantic import BaseModel, Field, validator
 import logging
 from sklearn.feature_extraction.text import TfidfVectorizer
 import numpy as np
 from sentence_transformers import SentenceTransformer, util
 
+from .models import KeywordMatcherConfig, KeywordMatch, KeywordMatchResult, Keyword
+
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
-
-class KeywordMatcherConfig(BaseModel):
-    """Configuration for the KeywordMatcher."""
-    model_name: str = Field(default="all-MiniLM-L6-v2", 
-                           description="Name of the sentence-transformer model to use")
-    similarity_threshold: float = Field(default=0.6, description="Threshold for keyword similarity", ge=0, le=1)
-    output_dir: str = Field(default="output", description="Directory to store output files")
-    
-class KeywordMatch(BaseModel):
-    """Model for a keyword match between resume and job description."""
-    job_keyword: str = Field(..., description="Keyword from the job description")
-    resume_text: Optional[str] = Field(None, description="Matching text from the resume, if found")
-    similarity_score: float = Field(..., description="Similarity score between job keyword and resume text")
-    is_present: bool = Field(..., description="Whether the keyword is present in the resume")
-    
-class KeywordMatchResult(BaseModel):
-    """Model for the overall keyword matching result."""
-    job_id: str = Field(..., description="Job identifier")
-    resume_id: str = Field(..., description="Resume identifier")
-    matches: List[KeywordMatch] = Field(..., description="List of keyword matches")
-    match_percentage: float = Field(..., description="Percentage of keywords matched")
-    missing_keywords: List[str] = Field(..., description="Keywords not found in the resume")
-    timestamp: str = Field(..., description="Timestamp of the analysis")
 
 class KeywordMatcher:
     """
@@ -62,13 +40,13 @@ class KeywordMatcher:
             logger.error(f"Failed to initialize sentence transformer model: {e}")
             raise
 
-    def match_keywords(self, job_keywords: List[Dict[str, Any]], resume_text: str, 
+    def match_keywords(self, job_keywords: List[Keyword], resume_text: str, 
                       job_id: str, resume_id: str) -> KeywordMatchResult:
         """
         Match keywords from job description with resume content.
         
         Args:
-            job_keywords: List of dictionaries with keywords from job description
+            job_keywords: List of Keyword objects from job description
             resume_text: Text content of the resume
             job_id: Identifier for the job
             resume_id: Identifier for the resume
@@ -80,7 +58,7 @@ class KeywordMatcher:
         logger.info(f"Analyzing {len(job_keywords)} keywords against resume of length: {len(resume_text)}")
         
         # Extract just the keyword strings from the job_keywords list
-        keywords = [item["keyword"] for item in job_keywords]
+        keywords = [item.keyword for item in job_keywords]
         
         # Split resume into paragraphs and sentences for better matching
         resume_segments = self._split_text(resume_text)
