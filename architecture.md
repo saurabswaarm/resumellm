@@ -31,6 +31,8 @@ A Python-only, local, headless tool. Reads resume and job description files from
 ---
 ## Directory Structure
 
+## Directory Structure
+
 ```plaintext
 repo-root/
 ├── input/
@@ -49,12 +51,40 @@ repo-root/
 ├── templates/
 │   └── resume_template.tex.j2
 ├── src/
-│   ├── main.py
-│   ├── parser.py
-│   ├── keyword_extractor.py
-│   ├── llm_tailor.py
-│   ├── latex_generator.py
-│   └── utils.py
+│   ├── core/
+│   │   ├── architecture.md
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   └── exceptions.py
+│   ├── parsing/
+│   │   ├── architecture.md
+│   │   ├── parser.py
+│   │   ├── pdf_parser.py
+│   │   ├── text_processor.py
+│   │   └── section_identifier.py
+│   ├── keywords/
+│   │   ├── architecture.md
+│   │   ├── keyword_extractor.py
+│   │   ├── bert_extractor.py
+│   │   └── keyword_matcher.py
+│   ├── llm/
+│   │   ├── architecture.md
+│   │   ├── llm_tailor.py
+│   │   ├── prompt_builder.py
+│   │   ├── response_parser.py
+│   │   └── client.py
+│   ├── generation/
+│   │   ├── architecture.md
+│   │   ├── latex_generator.py
+│   │   ├── template_renderer.py
+│   │   ├── pdf_compiler.py
+│   │   └── output_manager.py
+│   └── utils/
+│       ├── architecture.md
+│       ├── utils.py
+│       ├── file_utils.py
+│       ├── json_utils.py
+│       └── validation.py
 ├── requirements.txt
 └── README.md
 ```

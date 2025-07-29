@@ -1,5 +1,7 @@
 pdfplumber
 keybert
+sentence-transformers
+torch
 jinja2
 openai
 scikit-learn
