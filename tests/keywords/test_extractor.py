@@ -7,6 +7,7 @@ import json
 import pytest
 from unittest.mock import patch, MagicMock
 from src.keywords.extractor import KeywordExtractor, KeywordExtractorConfig
+from keybert import KeyBERT
 
 @pytest.fixture
 def sample_job_text():
@@ -39,15 +40,18 @@ class TestKeywordExtractor:
     def test_init(self):
         """Test initialization of KeywordExtractor."""
         config = KeywordExtractorConfig(
-            model_name="test-model",
+            model_name="distilbert-base-nli-mean-tokens",
             top_n=10,
             min_ngram=1,
             max_ngram=2
         )
         with patch('keybert.KeyBERT'):
             extractor = KeywordExtractor(config=config)
-            assert extractor.config.model_name == "test-model"
+            assert extractor.config.model_name == "distilbert-base-nli-mean-tokens"
             assert extractor.config.top_n == 10
+            # Assert that extractor.model exists and is of the patched type
+            assert extractor.model is not None
+            assert isinstance(extractor.model, KeyBERT)
     
     def test_extract_keywords(self, sample_job_text, mock_keybert, tmp_path):
         """Test keyword extraction functionality."""

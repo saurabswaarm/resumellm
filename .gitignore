@@ -1,6 +1,8 @@
 /output
 /.venv
-src/keywords/__pycache__/**
+# Ignore all __pycache__ directories and their contents
+**/__pycache__/
+*.py[cod]
+*$py.class
 /tests/__pycache__/
 /src/resume_llm**
-src/keywords/__pycache__/__init__.cpython-312.pyc
