@@ -1,0 +1,237 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape Saurab Salhotra} \\ \vspace{1pt}
+    \small \raisebox{-0.1\height}\faPhone\ +91-9769077897 ~ \href{mailto:saurabsalhotra@gmail.com}{\raisebox{-0.2\height}\faEnvelope\  \underline{saurabsalhotra@gmail.com}} ~ 
+    \href{https://github.com/saurabswaarm}{\raisebox{-0.2\height}\faGithub\ \underline{github.com/saurabswaarm}}
+    \vspace{-8pt}
+\end{center}
+
+%-----------PROFESSIONAL SUMMARY-----------
+\section{Professional Summary}
+\small{Experienced FullStack Engineer with 5+ years in IT and 3+ years in design. Proficient in Typescript, Javascript, Java, and Python with strong expertise in React, FastAPI, Spring Boot, and microservices architecture. Skilled in building scalable frontend and backend systems, enforcing strict typing and contract culture, and leading UI teams in clinical trial and ad tech domains.}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming Languages}{: Typescript, Javascript, Java, Python} \\
+     \textbf{Frontend}{: React, HTML, Advanced CSS, Redux (Thunks, Saga), Final Forms, Signals, AntDesign, Material UI, Flutter (Bloc)} \\
+     \textbf{Backend}{: Node.js, Express, FastAPI, Java SpringBoot, Hibernate, Microservices} \\
+     \textbf{Databases}{: PostgreSQL} \\
+     \textbf{Other Technologies}{: GraphQL, Micro-Frontends, AWS Lambda, Puppeteer, Unit testing automation} \\
+     \textbf{Tools \& Practices}{: Git-driven workflows, Copilot Pro, Windsurf Pro, context engineering using AST}
+    }}
+ \end{itemize}
+ \vspace{-16pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Senior Software Engineer}{March 2023 -- Present}
+      {Saama}{India (Remote)}
+      \resumeItemListStart
+        \resumeItem{DocGenAI (Oct 2024 -- Present): UI Lead for a GenAI tool aiding FDA submission report generation for clinical trials. Built micro-frontends with independent backends reusable across host products, reducing code duplication.}
+        \resumeItem{Enforced strict Typescript and interface contracts across teams. Led development of prompt composers, managers, knowledge bases, and chat interfaces for document generation via prompting.}
+        \resumeItem{Pfizer (Oct 2023 -- Oct 2024): Developed features to intelligently merge clinical trial tables from different datasets using React and Node.js.}
+        \resumeItem{Implemented efficient OOP algorithms and AWS Lambda services to combine validated clinical trial data for FDA submissions.}
+        \resumeItem{SIGMA/BRAIN: Developed centralized statistical programming UI with React, Material UI, React Router, and Redux. Abstracted AG Grid into reusable business-logic components.}
+        \resumeItem{Bristol Myers Squibb (June 2023 -- Nov 2023): Owned UI and controller/services sections for Monte Carlo Analysis submodules using AG Grid for complex filtering and analytics.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {React Frontend Engineer}{Dec 2021 -- July 2022}
+      {Swaarm GmbH via ST}{Berlin, Germany (Remote)}
+      \resumeItemListStart
+        \resumeItem{Part of lean team developing ad-tech platform for ad networks, advertisers, publishers, campaigns.}
+        \resumeItem{Developed performant JSON filtering algorithms and custom components atop AntDesign.}
+        \resumeItem{Used Typescript and GraphQL Codegen for type-safe API integration.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {Flutter Frontend Engineer}{April 2021 -- Dec 2021}
+      {Storysurf / Rakugo}{Mumbai, India (Remote)}
+      \resumeItemListStart
+        \resumeItem{Built and enhanced features in Flutter mobile app using Bloc state management.}
+        \resumeItem{Improved app performance via iOS/Android architecture changes.}
+        \resumeItem{Managed backend refactorings and database migrations.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {Contract Javascript Developer / Designer}{March 2018 -- Oct 2018}
+      {AtteroLabs}{Mumbai, India}
+      \resumeItemListStart
+        \resumeItem{Developed interactive HTML5/SVG ads and prototypes using Javascript, Illustrator, After Effects.}
+    \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+\vspace{-16pt}
+
+%-----------PROJECTS-----------
+\section{Additional Experience}
+    \vspace{-5pt}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Creative and Planning Trainee} $|$ \emph{Leo Burnett}}{Mumbai, India}
+          \resumeItemListStart
+            \resumeItem{Worked with clients including Mahakosh and Emami}
+          \resumeItemListEnd
+          \vspace{-13pt}
+      \resumeProjectHeading
+          {\textbf{Freelance Writer / Designer / Animator / Music Producer}}{Mumbai, India}
+          \resumeItemListStart
+            \resumeItem{Delivered motion graphics, videos, and scripts for various clients}
+          \resumeItemListEnd
+          \vspace{-13pt}
+      \resumeProjectHeading
+          {\textbf{Social Media Manager} $|$ \emph{Trinetra Focus}}{Mumbai, India}
+          \resumeItemListStart
+            \resumeItem{Client: Samsonite - managed social media presence and campaigns}
+          \resumeItemListEnd
+          \vspace{-13pt}
+      \resumeProjectHeading
+          {\textbf{Graphic Designer} $|$ \emph{Fulcro}}{Mumbai, India}
+          \resumeItemListStart
+            \resumeItem{Clients: Bingo, Mentos, Wills Lifestyle - created visual designs and marketing materials}
+          \resumeItemListEnd
+          \vspace{-13pt}
+      \resumeProjectHeading
+          {\textbf{Brand Designer} $|$ \emph{Medicatrix}}{Bangalore, India}
+          \resumeItemListStart
+            \resumeItem{Branding for construction materials and related industries}
+          \resumeItemListEnd 
+    \resumeSubHeadingListEnd
+\vspace{-15pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {St. Joseph's College of Commerce}{Bangalore, India}
+      {Bachelor in Business Management / Technology}{}
+    \resumeSubheading
+      {Xaviers Institute of Communications}{Mumbai, India}
+      {Post Graduate Diploma in Advertising and Marketing}{}
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{Core Competencies}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Leadership}{: UI team leadership, enforcing type and interface contracts} \\
+     \textbf{Technical Excellence}{: Efficient algorithm design, performance optimization} \\
+     \textbf{Collaboration}{: Remote collaboration with global teams, cross-functional teamwork}
+    }}
+ \end{itemize}
+ \vspace{-16pt}
+
+\end{document}

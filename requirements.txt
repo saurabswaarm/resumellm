@@ -1,0 +1,6 @@
+pdfplumber
+keybert
+jinja2
+openai
+scikit-learn
+sentence-transformers
