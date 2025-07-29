@@ -3,6 +3,10 @@
 ## Overview
 The keywords subsystem extracts relevant keywords and phrases from job descriptions using KeyBERT and provides matching capabilities.
 
+## Mandatory Requirements
+- All intermediate data must be stored in JSON format in the `output/` directory.
+- Refer to the root `architecture.md` file for the overall architecture of the system and how to handle the output job directory structure.
+
 ## Components
 
 ### extractor.py
@@ -35,4 +39,4 @@ The keywords subsystem extracts relevant keywords and phrases from job descripti
 ```
 Job Description Text → KeyBERT Processing → Ranked Keywords → JSON Output
 Resume Text → Keyword Matching → Relevance Scores → Recommendations
-```
+``` 

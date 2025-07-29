@@ -1,3 +1,5 @@
+# Root Architecture Document
+
 # Resume Tailoring & LaTeX Generation App
 
 A Python-only, local, headless tool. Reads resume and job description files from `input/`, tailors the resume to a job using an LLM, and outputs LaTeX and PDF files in `output/`.
