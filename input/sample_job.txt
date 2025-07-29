@@ -1,0 +1,26 @@
+Job Title: Senior Python Developer
+
+About the Role:
+We are looking for an experienced Python Developer to join our data science team. The ideal candidate will have strong experience with machine learning libraries, data processing, and cloud infrastructure.
+
+Key Responsibilities:
+- Design and implement scalable Python applications
+- Work with data scientists to implement machine learning models
+- Optimize existing code for performance and reliability
+- Write clean, maintainable code with proper documentation
+- Collaborate with cross-functional teams
+
+Requirements:
+- 5+ years of experience with Python development
+- Strong knowledge of data processing libraries like Pandas and NumPy
+- Experience with machine learning frameworks such as TensorFlow, PyTorch, or scikit-learn
+- Familiarity with cloud platforms (AWS, GCP, or Azure)
+- Experience with version control systems, particularly Git
+- Excellent problem-solving skills and attention to detail
+- Bachelor's degree in Computer Science, Engineering, or related field
+
+Nice to Have:
+- Experience with NLP and language models
+- Knowledge of containerization technologies (Docker, Kubernetes)
+- Experience with distributed computing frameworks
+- Contributions to open-source projects

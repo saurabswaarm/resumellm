@@ -5,4 +5,5 @@ torch
 jinja2
 openai
 scikit-learn
-sentence-transformers
+pydantic
+numpy
