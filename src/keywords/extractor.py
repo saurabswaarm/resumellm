@@ -70,11 +70,16 @@ class KeywordExtractor:
         
         # Extract keywords using KeyBERT
         try:
+            extract_keywords_kwargs = {
+                "keyphrase_ngram_range": (self.config.min_ngram, self.config.max_ngram),
+                "top_n": self.config.top_n
+            }
+            if self.config.stop_words is not None:
+                extract_keywords_kwargs["stop_words"] = self.config.stop_words
+
             keywords = self.model.extract_keywords(
                 text,
-                keyphrase_ngram_range=(self.config.min_ngram, self.config.max_ngram),
-                stop_words=self.config.stop_words,
-                top_n=self.config.top_n
+                **extract_keywords_kwargs
             )
             logger.info(f"Extracted {len(keywords)} keywords")
         except Exception as e:

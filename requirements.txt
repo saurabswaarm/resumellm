@@ -7,3 +7,4 @@ openai
 scikit-learn
 pydantic
 numpy
+pytest
