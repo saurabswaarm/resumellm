@@ -173,7 +173,7 @@ class TestKeywordMatcher:
                 "test_job",
                 "test_resume"
             )
-        breakpoint() 
+        
         # Verify results
         assert isinstance(result, KeywordMatchResult)
         assert result.job_id == "test_job"
