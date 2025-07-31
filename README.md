@@ -81,6 +81,14 @@ Each run creates a timestamped directory containing:
 
 For detailed subsystem documentation, see the `architecture.md` files in each source directory.
 
+
+## Testing and Debug Points
+- **Unit Tests**: Run with `uv pytest`
+- **Virtual Environment**: Activate the virtual environment with `source .venv/bin/activate`
+- **IDE Support**:
+   -  Refer to Launch configurations in `.vscode/launch.json`.
+   -  Select the Python Interpreter by typing `Ctrl+Shift+P` and selecting "Python: Select Interpreter".
+
 ## License
 
 MIT License - see LICENSE file for details.

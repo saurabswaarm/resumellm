@@ -1,0 +1,48 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "UV: Debug Pytest Tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "tests"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "UV: Run test_keywords.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/keywords/test_keywords.py",
+            "args": [
+                "--job-text", "${workspaceFolder}/input/sample_job.txt",
+                "--resume-text", "${workspaceFolder}/input/sample_resume.txt",
+                "--job-id", "sample_job",
+                "--resume-id", "sample_resume"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "UV Run: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "args": [],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        }
+    ]
+}
