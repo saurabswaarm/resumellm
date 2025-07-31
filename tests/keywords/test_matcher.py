@@ -10,17 +10,17 @@ import numpy as np
 import torch
 from pathlib import Path  # Add this import
 from src.keywords.matcher import KeywordMatcher
-from src.keywords.models import KeywordMatcherConfig, KeywordMatchResult
+from src.keywords.models import KeywordMatcherConfig, KeywordMatchResult, Keyword
 from sentence_transformers import SentenceTransformer
 
 @pytest.fixture
 def sample_job_keywords():
-    """Fixture providing sample job keywords."""
+    """Fixture providing sample job keywords as Keyword models."""
     return [
-        {"keyword": "python developer", "score": 0.7272, "rank": 1},
-        {"keyword": "machine learning", "score": 0.6332, "rank": 2},
-        {"keyword": "data science", "score": 0.6108, "rank": 3},
-        {"keyword": "cloud computing", "score": 0.5923, "rank": 4}
+        Keyword(keyword="python developer", score=0.7272, rank=1),
+        Keyword(keyword="machine learning", score=0.6332, rank=2),
+        Keyword(keyword="data science", score=0.6108, rank=3),
+        Keyword(keyword="cloud computing", score=0.5923, rank=4)
     ]
 
 @pytest.fixture

@@ -25,6 +25,16 @@ The keywords subsystem extracts relevant keywords and phrases from job descripti
   - Identify missing keywords in resume
   - Provide keyword optimization suggestions
 
+### models.py
+- **Purpose**: Pydantic data models for keyword extraction and matching
+- **Models**:
+  - `KeywordExtractorConfig`: Configuration settings for the keyword extractor including model name, ngram sizes, and output preferences
+  - `Keyword`: Represents a single extracted keyword with its score and rank
+  - `KeywordExtractionResult`: Collection of extracted keywords with job identifier and timestamp
+  - `KeywordMatcherConfig`: Configuration settings for the keyword matcher including model name and similarity threshold
+  - `KeywordMatch`: Represents a match between a job keyword and resume text with similarity score
+  - `KeywordMatchResult`: Overall matching results including match percentage and missing keywords
+
 ## Dependencies
 - KeyBERT: Keyword extraction using BERT embeddings
 - sentence-transformers: Underlying embedding model

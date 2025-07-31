@@ -69,10 +69,10 @@ class TestKeywordExtractor:
         
         # Verify results
         assert len(result) == 3
-        assert result[0]["keyword"] == "python developer"
-        assert result[0]["score"] == 0.7272
-        assert result[0]["rank"] == 1
-        
+        assert result[0].keyword == "python developer"
+        assert result[0].score == 0.7272
+        assert result[0].rank == 1
+
         # Verify JSON was saved (check if a JOB_* directory was created)
         job_dirs = list(output_dir.glob("JOB_*"))
         assert len(job_dirs) == 1
