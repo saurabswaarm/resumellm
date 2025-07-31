@@ -24,7 +24,7 @@ rm -f *.aux *.log *.out *.fdb_latexmk *.fls *.synctex.gz
 if [ -f "resume.pdf" ]; then
     echo "Success! Resume compiled to resume.pdf"
     echo "Opening PDF..."
-    open resume.pdf
+    # open resume.pdf
 else
     echo "Error: Failed to compile resume.pdf"
     exit 1

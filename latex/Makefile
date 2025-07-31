@@ -28,7 +28,7 @@ clean:
 # View the PDF (macOS)
 view: $(PDF)
 	@echo "Opening PDF..."
-	open $(PDF)
+# 	open $(PDF)
 
 # Build and view
 build-view: all view

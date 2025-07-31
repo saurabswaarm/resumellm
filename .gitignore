@@ -6,3 +6,4 @@
 *$py.class
 /tests/__pycache__/
 /src/resume_llm**
+latex/resume.pdf
