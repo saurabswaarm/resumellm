@@ -13,11 +13,8 @@ if ! command -v pdflatex &> /dev/null; then
 fi
 
 # Compile the LaTeX document
-echo "Compiling resume_modular.tex..."
-pdflatex -interaction=nonstopmode resume_modular.tex
-
-# Create a copy with the standard name for compatibility
-cp resume_modular.pdf resume.pdf
+echo "Compiling resume.tex..."
+pdflatex -interaction=nonstopmode resume.tex
 
 # Clean up auxiliary files (optional)
 echo "Cleaning up auxiliary files..."
