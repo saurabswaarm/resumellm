@@ -40,3 +40,8 @@ The keywords subsystem extracts relevant keywords and phrases from job descripti
 Job Description Text → KeyBERT Processing → Ranked Keywords → JSON Output
 Resume Text → Keyword Matching → Relevance Scores → Recommendations
 ``` 
+
+## Running the Subsystem
+```
+uv run src/keywords/test_keywords.py --job-text input/sample_job.txt --resume-text input/sample_resume.txt --job-id python_position --resume-id john_doe 
+```

@@ -78,7 +78,6 @@ class KeywordMatcher:
         """
         logger.info(f"Matching keywords for job_id: {job_id}, resume_id: {resume_id}")
         logger.info(f"Analyzing {len(job_keywords)} keywords against resume of length: {len(resume_text)}")
-        
         # Extract just the keyword strings from the job_keywords list
         keywords = [item["keyword"] for item in job_keywords]
         

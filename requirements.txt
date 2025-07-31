@@ -9,3 +9,7 @@ pydantic
 numpy
 pytest
 pytest-cov
+pytest-cov
+pytest-xdist
+pytest-timeout
+pytest-sugar

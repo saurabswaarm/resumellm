@@ -8,8 +8,10 @@ import pytest
 from unittest.mock import patch, MagicMock, Mock
 import numpy as np
 import torch
-from src.keywords.matcher import KeywordMatcher, KeywordMatcherConfig, KeywordMatch, KeywordMatchResult
-from sentence_transformers import SentenceTransformer, util
+from pathlib import Path  # Add this import
+from src.keywords.matcher import KeywordMatcher
+from src.keywords.models import KeywordMatcherConfig, KeywordMatchResult
+from sentence_transformers import SentenceTransformer
 
 @pytest.fixture
 def sample_job_keywords():
@@ -132,7 +134,6 @@ class TestKeywordMatcher:
         """Test keyword matching functionality."""
         # Set up mock datetime to return a predictable timestamp
         mock_datetime.now.return_value.strftime.return_value = "20250730_120000"
-        
         # Set up temporary output directory
         output_dir = tmp_path / "output"
         output_dir.mkdir()
@@ -172,7 +173,7 @@ class TestKeywordMatcher:
                 "test_job",
                 "test_resume"
             )
-        
+        breakpoint() 
         # Verify results
         assert isinstance(result, KeywordMatchResult)
         assert result.job_id == "test_job"

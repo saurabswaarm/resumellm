@@ -11,8 +11,9 @@ from typing import Dict, Any
 # Add the project root to the Python path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 
-from src.keywords.extractor import KeywordExtractor, KeywordExtractorConfig
-from src.keywords.matcher import KeywordMatcher, KeywordMatcherConfig
+from src.keywords.models import KeywordExtractorConfig, KeywordMatcherConfig
+from src.keywords.extractor import KeywordExtractor
+from src.keywords.matcher import KeywordMatcher
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
