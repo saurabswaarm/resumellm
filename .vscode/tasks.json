@@ -9,9 +9,7 @@
 				"all"
 			],
 			"group": "build",
-			"problemMatcher": [
-				"$latex"
-			],
+			"problemMatcher": [],
 			"isBackground": false
 		},
 		{
@@ -39,6 +37,39 @@
 				"panel": "new"
 			},
 			"problemMatcher": []
+		},
+		{
+			"label": "Watch LaTeX Resume",
+			"type": "shell",
+			"command": "uv",
+			"args": [
+				"run",
+				"${workspaceFolder}/latex/watch_resume.py"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"showReuseMessage": false,
+				"clear": true
+			},
+			"isBackground": true,
+			"problemMatcher": {
+				"pattern": {
+					"regexp": ".",
+					"file": 1,
+					"location": 2,
+					"message": 3
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "^\\[watch_resume\\] Starting LaTeX resume watcher...",
+					"endsPattern": "^\\[watch_resume\\] Stopping watcher."
+				}
+			}
 		}
 	]
 }

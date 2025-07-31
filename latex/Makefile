@@ -4,20 +4,23 @@
 .PHONY: all clean view help
 
 # Variables
-MAIN = resume
+MAIN = resume_modular
 PDF = $(MAIN).pdf
 TEX = $(MAIN).tex
+SECTIONS = $(wildcard sections/*.tex)
 
 # Default target - build the resume
 all: $(PDF)
 
-# Build the PDF from LaTeX source
-$(PDF): $(TEX)
+# Build the PDF from LaTeX source and section files
+$(PDF): $(TEX) $(SECTIONS)
 	@echo "Compiling LaTeX resume..."
 	pdflatex -interaction=nonstopmode $(TEX)
+	@echo "Creating standard name copy..."
+	@cp $(PDF) resume.pdf
 	@echo "Cleaning up auxiliary files..."
 	@rm -f *.aux *.log *.out *.fdb_latexmk *.fls *.synctex.gz
-	@echo "Resume compiled successfully to $(PDF)"
+	@echo "Resume compiled successfully to $(PDF) and resume.pdf"
 
 # Clean all generated files
 clean:

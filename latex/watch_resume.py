@@ -5,13 +5,15 @@ from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
 LATEX_DIR = Path(__file__).parent
-RESUME_TEX = LATEX_DIR / "resume.tex"
+RESUME_TEX = LATEX_DIR / "resume_modular.tex"
+SECTIONS_DIR = LATEX_DIR / "sections"
 BUILD_SCRIPT = LATEX_DIR / "build_resume.sh"
 
 class ResumeChangeHandler(FileSystemEventHandler):
     def on_modified(self, event):
-        if event.src_path == str(RESUME_TEX):
-            print(f"[watch_resume] Detected change in {RESUME_TEX}")
+        # Check if the modified file is the main resume file or any file in the sections directory
+        if event.src_path == str(RESUME_TEX) or (SECTIONS_DIR in Path(event.src_path).parents and event.src_path.endswith('.tex')):
+            print(f"[watch_resume] Detected change in {event.src_path}")
             self.run_build_script()
 
     def run_build_script(self):
@@ -26,10 +28,10 @@ class ResumeChangeHandler(FileSystemEventHandler):
 
 def main():
     print("[watch_resume] Starting LaTeX resume watcher...")
-    print(f"[watch_resume] Watching: {RESUME_TEX}")
+    print(f"[watch_resume] Watching: {RESUME_TEX} and all files in {SECTIONS_DIR}")
     event_handler = ResumeChangeHandler()
     observer = Observer()
-    observer.schedule(event_handler, str(LATEX_DIR), recursive=False)
+    observer.schedule(event_handler, str(LATEX_DIR), recursive=True)  # Watch recursively to include sections dir
     observer.start()
     try:
         while True:
