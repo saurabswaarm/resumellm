@@ -12,16 +12,17 @@ BUILD_SCRIPT = LATEX_DIR / "build_resume.sh"
 class ResumeChangeHandler(FileSystemEventHandler):
     def on_modified(self, event):
         # Check if the modified file is the main resume file or any file in the sections directory
-        if event.src_path == str(RESUME_TEX) or (
-            SECTIONS_DIR in Path(event.src_path).parents and event.src_path.endswith('.tex')
+        src_path_str = str(event.src_path)
+        if src_path_str == str(RESUME_TEX) or (
+            SECTIONS_DIR in Path(src_path_str).parents and src_path_str.endswith('.tex')
         ):
-            print(f"[watch_resume] Detected change in {event.src_path}")
+            print(f"[watch_resume] Detected change in {src_path_str}")
             self.run_build_script()
 
     def run_build_script(self):
         print(f"[watch_resume] Running build script: {BUILD_SCRIPT}")
         try:
-            result = subprocess.run(["bash", str(BUILD_SCRIPT)], cwd=LATEX_DIR, capture_output=True, text=True)
+            result = subprocess.run(["bash", str(BUILD_SCRIPT)], cwd=str(LATEX_DIR), capture_output=True, text=True)
             print(f"[watch_resume] Build script output:\n{result.stdout}")
             if result.stderr:
                 print(f"[watch_resume] Build script errors:\n{result.stderr}")
