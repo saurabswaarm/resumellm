@@ -6,6 +6,8 @@ A Python/JavaScript monorepo containing:
 - **Backend**: FastAPI service for API-based access to the tailoring functionality
 - **Frontend**: React-based user interface for resume uploading and tailoring
 
+> **Note**: This project now uses UV exclusively for dependency management. See `uv_setup_guide.md` for details.
+
 ## Features
 
 - **PDF Parsing**: Extract text from resume and job description PDFs
@@ -20,6 +22,8 @@ A Python/JavaScript monorepo containing:
 - **UV Package Manager**: `curl -LsSf https://astral.sh/uv/install.sh | sh` or `brew install uv`
 - **LaTeX Distribution**: `brew install --cask mactex` (macOS)
 - **OpenAI API Key**: Set in environment variables
+
+> **Note**: Pants is no longer required for this project. All dependency management is handled by UV.
 
 ## Quick Start
 
@@ -91,16 +95,14 @@ A Python/JavaScript monorepo containing:
 ├── output/                   # Generated outputs (timestamped directories)
 ├── templates/                # LaTeX templates
 ├── latex/                    # LaTeX templates and processing scripts
-├── pants                     # Pants build system executable
-├── pants.toml                # Pants configuration
-├── python-default.requirements.txt # Python dependencies for Pants/UV
+├── requirements.lock         # Locked Python dependencies
+├── uv_setup_guide.md         # UV-only setup guide
 └── README.md                 # This file
 ```
 
 ## Technology Stack
 
-- **Pants**: Monorepo build system
-- **UV**: Fast Python package management
+- **UV**: Fast Python package management and dependency resolution
 - **pdfplumber**: PDF text extraction
 - **KeyBERT**: Keyword extraction from job descriptions
 - **OpenAI SDK**: LLM integration for content enhancement

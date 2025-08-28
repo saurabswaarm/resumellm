@@ -9,7 +9,7 @@ install-deps:
 
 # Run backend service
 run-backend:
-	cd backend/src && python app.py
+	cd backend/src && uv run python app.py
 
 # Run frontend development server
 run-frontend:
@@ -17,8 +17,8 @@ run-frontend:
 
 # Run tests for all modules
 test:
-	pytest brain/tests
-	pytest backend/tests
+	uv run pytest brain/tests
+	uv run pytest backend/tests
 
 # Clean up build artifacts
 clean:
@@ -32,9 +32,9 @@ clean:
 # Help command
 help:
 	@echo "Available targets:"
-	@echo "  setup          - Set up the development environment"
-	@echo "  install-deps   - Install all dependencies"
+	@echo "  setup          - Set up the development environment (UV-only)"
+	@echo "  install-deps   - Install all dependencies with UV"
 	@echo "  run-backend    - Run the backend service"
 	@echo "  run-frontend   - Run the frontend development server"
-	@echo "  test           - Run tests for all modules"
+	@echo "  test           - Run tests for all modules with UV"
 	@echo "  clean          - Clean up build artifacts"

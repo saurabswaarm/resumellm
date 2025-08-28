@@ -1,14 +1,13 @@
 #!/bin/bash
 # Script to set up a virtual environment for IDE integration
 
-# Create a virtual environment
-python -m venv .venv
+# Create a virtual environment using UV
+uv venv
 
-# Activate it
-source .venv/bin/activate
+echo "Virtual environment created. Installing dependencies with UV..."
 
-# Install dependencies from the requirements file
-pip install -r python-default.requirements.txt
+# Install dependencies using UV (faster than pip)
+uv pip install -r requirements.lock
 
-echo "Virtual environment created and dependencies installed."
+echo "Dependencies installed with UV."
 echo "Activate it with: source .venv/bin/activate"
