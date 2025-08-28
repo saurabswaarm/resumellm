@@ -1,6 +1,10 @@
-# Resume Tailoring & LaTeX Generation App
+# Resume Tailoring & LaTeX Generation App (Monorepo)
 
-A Python-only, local, headless tool that reads resume and job description files from `input/`, tailors the resume to a job using an LLM, and outputs LaTeX and PDF files in `output/`.
+A Python/JavaScript monorepo containing:
+
+- **Brain**: Resume tailoring core that processes resumes and job descriptions using an LLM
+- **Backend**: FastAPI service for API-based access to the tailoring functionality
+- **Frontend**: React-based user interface for resume uploading and tailoring
 
 ## Features
 
@@ -9,6 +13,7 @@ A Python-only, local, headless tool that reads resume and job description files 
 - **AI-Powered Tailoring**: Leverage OpenAI's API to enhance resume content
 - **LaTeX Generation**: Generate professional PDFs using LaTeX templates
 - **Organized Output**: Timestamped directories for each processing run
+- **Monorepo Management**: Managed with Pants build system for better dependency control
 
 ## Prerequisites
 
@@ -18,9 +23,13 @@ A Python-only, local, headless tool that reads resume and job description files 
 
 ## Quick Start
 
-1. **Install Dependencies**
+1. **Set Up Environment**
    ```bash
-   uv pip install -r requirements.txt
+   # Setup virtual environment and install dependencies
+   ./setup_venv.sh
+   
+   # Activate the virtual environment
+   source .venv/bin/activate
    ```
 
 2. **Set Environment Variables**
@@ -32,40 +41,73 @@ A Python-only, local, headless tool that reads resume and job description files 
    - Place resume PDF in `input/` directory
    - Place job description PDF in `input/` directory
 
-4. **Run the Application**
+4. **Run using Makefile**
    ```bash
-   uv run python src/main.py
+   # Show available commands
+   make help
+   
+   # Run the backend API
+   make run-backend
+   
+   # In another terminal, run the frontend
+   make run-frontend
+   
+   # Run tests
+   make test
    ```
 
-5. **Check Output**
+5. **Manual Run Options**
+   ```bash
+   # Run the backend API directly
+   cd backend/src && python app.py
+   
+   # Run the React frontend
+   cd frontend/src && npm install && npm start
+   ```
+
+6. **Check Output**
    - Results will be in `output/job_YYYYMMDD_HHMMSS/`
    - Includes JSON data, LaTeX source, and final PDF
 
 ## Directory Structure
 
 ```
+├── brain/                    # Core resume tailoring functionality
+│   ├── src/                  # Source code for the brain module
+│   │   ├── core/            # Application core (main, config, exceptions)
+│   │   ├── parsing/         # PDF parsing and text extraction
+│   │   ├── keywords/        # Keyword extraction using KeyBERT
+│   │   ├── llm/             # OpenAI integration and prompting
+│   │   ├── generation/      # LaTeX rendering and PDF compilation
+│   │   └── utils/           # Shared utilities and helpers
+│   └── tests/               # Tests for the brain module
+├── backend/                  # FastAPI backend service
+│   ├── src/                 # Source code for the backend API
+│   │   └── app.py          # Main FastAPI application
+│   └── tests/               # Tests for the backend module
+├── frontend/                 # React frontend application
+│   └── src/                 # Source code for the React frontend
 ├── input/                    # Input PDFs (resume + job description)
 ├── output/                   # Generated outputs (timestamped directories)
 ├── templates/                # LaTeX templates
-├── src/                      # Source code
-│   ├── core/                 # Application core (main, config, exceptions)
-│   ├── parsing/              # PDF parsing and text extraction
-│   ├── keywords/             # Keyword extraction using KeyBERT
-│   ├── llm/                  # OpenAI integration and prompting
-│   ├── generation/           # LaTeX rendering and PDF compilation
-│   └── utils/                # Shared utilities and helpers
-├── requirements.txt          # Python dependencies
+├── latex/                    # LaTeX templates and processing scripts
+├── pants                     # Pants build system executable
+├── pants.toml                # Pants configuration
+├── python-default.requirements.txt # Python dependencies for Pants/UV
 └── README.md                 # This file
 ```
 
 ## Technology Stack
 
+- **Pants**: Monorepo build system
 - **UV**: Fast Python package management
 - **pdfplumber**: PDF text extraction
 - **KeyBERT**: Keyword extraction from job descriptions
 - **OpenAI SDK**: LLM integration for content enhancement
 - **Jinja2**: LaTeX template rendering
 - **latexmk**: PDF compilation from LaTeX
+- **FastAPI**: Backend API framework
+- **React**: Frontend UI library
 
 ## Output Files
 
@@ -79,15 +121,42 @@ Each run creates a timestamped directory containing:
 
 ## Development
 
-For detailed subsystem documentation, see the `architecture.md` files in each source directory.
+This is a monorepo containing multiple modules. For detailed subsystem documentation, see the `architecture.md` files in each module's source directory.
 
+## Makefile Commands
+
+The project includes a Makefile to simplify common development tasks:
+
+```bash
+# Setup development environment
+make setup
+
+# Install dependencies
+make install-deps
+
+# Run backend service
+make run-backend
+
+# Run frontend development server
+make run-frontend
+
+# Run all tests
+make test
+
+# Clean build artifacts
+make clean
+
+# Show all available commands
+make help
+```
 
 ## Testing and Debug Points
-- **Unit Tests**: Run with `uv pytest`
-- **Virtual Environment**: Activate the virtual environment with `source .venv/bin/activate`
+
+- **Unit Tests**: Run with `make test` or directly with `pytest brain/tests` and `pytest backend/tests`
 - **IDE Support**:
-   -  Refer to Launch configurations in `.vscode/launch.json`.
-   -  Select the Python Interpreter by typing `Ctrl+Shift+P` and selecting "Python: Select Interpreter".
+  - Set up VS Code by selecting the Python interpreter in the virtual environment
+  - Use `Ctrl+Shift+P` and select "Python: Select Interpreter", then choose the `.venv/bin/python` interpreter
+  - Debug configurations are available in `.vscode/launch.json`
 
 ## License
 

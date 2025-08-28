@@ -1,0 +1,21 @@
+python_sources(
+    name="lib",
+    dependencies=[
+        "//3rdparty/python:pdfplumber",
+        "//3rdparty/python:keybert",
+        "//3rdparty/python:sentence_transformers",
+        "//3rdparty/python:torch",
+        "//3rdparty/python:jinja2",
+        "//3rdparty/python:openai",
+        "//3rdparty/python:numpy",
+        "//3rdparty/python:pydantic",
+    ],
+)
+
+pex_binary(
+    name="app",
+    entry_point="main",
+    dependencies=[
+        ":lib",
+    ],
+)

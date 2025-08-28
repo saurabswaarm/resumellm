@@ -1,13 +1,24 @@
 {
     "include": [
-        "src"
+        "brain/src",
+        "backend/src",
+        "brain/tests",
+        "backend/tests"
     ],
     "exclude": [
         "**/node_modules",
-        "**/__pycache__"
+        "**/__pycache__",
+        "output/**"
+    ],
+    "extraPaths": [
+        ".",
+        "./brain/src",
+        "./backend/src"
     ],
     "reportMissingImports": true,
     "reportMissingTypeStubs": false,
     "pythonVersion": "3.8",
-    "typeCheckingMode": "basic"
+    "typeCheckingMode": "basic",
+    "venvPath": ".",
+    "venv": ".pants.d/python"
 }

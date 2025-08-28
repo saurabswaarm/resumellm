@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Use a much simpler bootstrapper approach
+PANTS_BOOTSTRAP="https://bootstrap.pantsbuild.org/2.18.0/bootstrap-pants.sh"
+TEMP_BOOTSTRAPPER="/tmp/bootstrap-pants.sh"
+
+if [ ! -f ".pants.bin" ]; then
+  echo "Downloading and running pants bootstrapper..."
+  curl -L -o "${TEMP_BOOTSTRAPPER}" "${PANTS_BOOTSTRAP}"
+  chmod +x "${TEMP_BOOTSTRAPPER}"
+  ${TEMP_BOOTSTRAPPER} --bin-name=".pants.bin"
+  rm "${TEMP_BOOTSTRAPPER}"
+  echo "Pants bootstrapped successfully!"
+fi
+
+PANTS_VERBOSITY=info exec "./.pants.bin" "$@"

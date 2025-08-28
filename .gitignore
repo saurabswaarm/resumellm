@@ -1,9 +1,29 @@
-/output
-/.venv
-# Ignore all __pycache__ directories and their contents
+# Pants workspace files
+/.pants.d/
+/.pids
+/.pants.workdir.file_lock*
+pants.pex
+
+# Python files
+/.venv/
 **/__pycache__/
 *.py[cod]
 *$py.class
-/tests/__pycache__/
-/src/resume_llm**
+
+# Project output files
+/output/
+/dist/
+/.coverage
+/.pytest_cache/
+
+# React frontend build files
+/frontend/src/node_modules/
+/frontend/src/build/
+/frontend/src/coverage/
+
+# LaTeX files
 latex/resume.pdf
+
+# IDE files
+/.idea/
+/.vscode/*.log

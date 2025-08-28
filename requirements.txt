@@ -10,7 +10,10 @@ numpy
 watchdog
 pytest
 pytest-cov
-pytest-cov
 pytest-xdist
 pytest-timeout
 pytest-sugar
+# Backend API dependencies
+fastapi
+uvicorn
+httpx
