@@ -1,52 +1,6 @@
-.App {
-  text-align: center;
-  font-family: Arial, sans-serif;
-  max-width: 800px;
+#root {
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 20px;
-}
-
-.App-header {
-  background-color: #282c34;
-  padding: 20px;
-  color: white;
-  border-radius: 5px;
-  margin-bottom: 20px;
-}
-
-.content {
-  text-align: left;
-}
-
-.upload-container {
-  margin: 20px 0;
-}
-
-.upload-button, .submit-button {
-  background-color: #4CAF50;
-  color: white;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-.submit-button {
-  background-color: #2196F3;
-  margin-top: 10px;
-}
-
-.upload-button:hover, .submit-button:hover {
-  opacity: 0.8;
-}
-
-.job-description textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box;
-  margin-bottom: 10px;
-  font-size: 16px;
+  padding: 2rem;
+  text-align: center;
 }

@@ -17,9 +17,9 @@ pants.pex
 /.pytest_cache/
 
 # React frontend build files
-/frontend/src/node_modules/
-/frontend/src/build/
-/frontend/src/coverage/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
 
 # LaTeX files
 latex/resume.pdf

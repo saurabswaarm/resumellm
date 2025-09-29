@@ -13,7 +13,7 @@ run-backend:
 
 # Run frontend development server
 run-frontend:
-	cd frontend/src && npm start
+	cd frontend && npm run dev
 
 # Run tests for all modules
 test:

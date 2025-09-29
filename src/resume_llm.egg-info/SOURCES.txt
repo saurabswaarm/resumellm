@@ -4,6 +4,7 @@ src/keywords/__init__.py
 src/keywords/extractor.py
 src/keywords/matcher.py
 src/keywords/models.py
+src/keywords/test_extractor.py
 src/keywords/test_keywords.py
 src/resume_llm.egg-info/PKG-INFO
 src/resume_llm.egg-info/SOURCES.txt
